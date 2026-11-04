@@ -1,6 +1,6 @@
 package com.TestNG;
 
-import com.c0.aisera_keeper.Calculator;
+import com.c1.spring.aisera_keeper.Calculator;
 import org.testng.Assert;
 import org.testng.annotations.*;
 

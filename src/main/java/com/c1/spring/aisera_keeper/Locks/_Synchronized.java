@@ -1,4 +1,4 @@
-package com.c0.aisera_keeper.Locks;
+package com.c1.spring.aisera_keeper.Locks;
 /*
 Simplest way to make code thread-safe by using intrinsic locks (monitor locks).
 - Locks an object or class monitor.

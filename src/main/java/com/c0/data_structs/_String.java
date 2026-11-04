@@ -31,7 +31,7 @@ public class _String {
                 p = c;
                 count = 1;
             } else if (!p.equals(c)) {
-                out = out + p + Integer.toString(count);
+                out = out + 7+ p + Integer.toString(count);
                 p = c;
                 count = 1;
             } else {

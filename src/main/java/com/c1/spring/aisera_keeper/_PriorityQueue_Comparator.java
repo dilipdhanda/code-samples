@@ -1,4 +1,4 @@
-package com.c0.aisera_keeper;
+package com.c1.spring.aisera_keeper;
 
 import java.util.PriorityQueue;
 

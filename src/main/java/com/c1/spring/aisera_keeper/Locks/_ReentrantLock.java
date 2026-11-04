@@ -1,4 +1,4 @@
-package com.c0.aisera_keeper.Locks;
+package com.c1.spring.aisera_keeper.Locks;
 import java.util.concurrent.locks.ReentrantLock;
 
 /*

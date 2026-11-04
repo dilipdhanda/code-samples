@@ -1,4 +1,4 @@
-package com.c0.aisera_keeper.Locks;
+package com.c1.spring.aisera_keeper.Locks;
 
 /*
 Java gives you a whole toolbox beyond AtomicInteger, ReentrantLock, and synchronized. Here are the most useful alternatives, when they shine, and quick notes:
