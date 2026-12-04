@@ -15,15 +15,14 @@ class LongestConsecutiveSeq_O_n {
         for (int num : numSet) {
             // Check if 'num' is the start of a sequence
             if (!numSet.contains(num - 1)) {
+                // No set deletions, ! here skips the numbers that are not the start of a sequence
                 int currentNum = num;
                 int currentStreak = 1;
-
                 // Track the sequence forward
                 while (numSet.contains(currentNum + 1)) {
                     currentNum += 1;
                     currentStreak += 1;
                 }
-
                 longestStreak = Math.max(longestStreak, currentStreak);
             }
         }

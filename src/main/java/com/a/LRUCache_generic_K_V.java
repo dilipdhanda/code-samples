@@ -1,13 +1,13 @@
-package com.c7.a_1_main;
+package com.a;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class LRUCache<K, V> {
-    private Map<K, Node> cache;
+public class LRUCache_generic_K_V<K, V> {
+    private final Map<K, Node> cache;
     private Node head;
     private Node tail;
-    private int maxSize;
+    private final int maxSize;
 
     private class Node {
         K key;
@@ -21,14 +21,16 @@ public class LRUCache<K, V> {
         }
     }
 
-    public LRUCache(int maxSize) {
-        this.cache = new HashMap<>();
+    public LRUCache_generic_K_V(int maxSize) {
+        this.cache = new HashMap<>(maxSize);
         this.head = null;
         this.tail = null;
         this.maxSize = maxSize;
     }
 
     public void put(K key, V value) {
+        if (maxSize <= 0) return;
+
         Node node = cache.get(key);
         if (node == null) {
             node = new Node(key, value);
@@ -53,25 +55,32 @@ public class LRUCache<K, V> {
     }
 
     private void addNode(Node node) {
-        if (head == null) {
-            head = node;
-            tail = node;
-        } else {
-            node.next = head;
+        node.prev = null; // Clear stale prev pointer
+        node.next = head;
+        if (head != null) {
             head.prev = node;
-            head = node;
+        }
+        head = node;
+        if (tail == null) {
+            tail = node;
         }
     }
 
     private void removeNode(Node node) {
-        if (node == head) {
-            head = node.next;
-        } else if (node == tail) {
-            tail = node.prev;
-        } else {
+        if (node.prev != null) {
             node.prev.next = node.next;
-            node.next.prev = node.prev;
+        } else {
+            head = node.next; // node was head
         }
+
+        if (node.next != null) {
+            node.next.prev = node.prev;
+        } else {
+            tail = node.prev; // node was tail
+        }
+
+        node.prev = null;
+        node.next = null;
     }
 
     private void moveNodeToHead(Node node) {
@@ -83,20 +92,22 @@ public class LRUCache<K, V> {
     }
 
     private void removeTail() {
+        if (tail == null) return;
         cache.remove(tail.key);
-        if (head == tail) {
-            head = null;
-            tail = null;
-        } else {
-            tail = tail.prev;
-            tail.next = null;
-        }
+        removeNode(tail);
     }
 
-    public static void main(String[] args){
-        LRUCache<Integer, String> ca = new LRUCache<>(3);
-        ca.put(3,"dilip");
-        ca.put(4,"pradeep");
-        ca.put(3,"sundeep");
+    public static void main(String[] args) {
+        LRUCache_generic_K_V<Integer, String> ca = new LRUCache_generic_K_V<>(3);
+        ca.put(3, "dilip");
+        ca.put(4, "pradeep");
+        ca.put(3, "sundeep");
+        ca.put(5, "ravi");
+        ca.put(6, "amit"); // Evicts 4 ("pradeep"), since 3 was refreshed
+
+        System.out.println("get(4): " + ca.get(4)); // null
+        System.out.println("get(3): " + ca.get(3)); // sundeep
+        System.out.println("get(5): " + ca.get(5)); // ravi
+        System.out.println("get(6): " + ca.get(6)); // amit
     }
 }
