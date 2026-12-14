@@ -195,7 +195,6 @@ public final class LRUCache_w_HashMap_Doubly_Linked_List<K, V> {
     cache.put("Y", 200);
     System.out.println("Remove Y: " + cache.remove("Y")); // 200
     System.out.println("Get Y after remove: " + cache.get("Y")); // null
-
     System.out.println("Final cache size: " + cache.size());
   }
 }
